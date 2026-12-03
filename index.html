@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b2b" />
+    <title>Lantern Mile — a midnight street adventure</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="./" class="wordmark">LM<span> / LANTERN MILE</span></a
+        ><span class="edition">A MIDNIGHT STREET ADVENTURE · 01</span>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">THE CITY IS STILL AWAKE</p>
+          <h1>Take the long way home.</h1>
+          <p>Three streets. A pocketful of strange finds. One last train.</p>
+        </div>
+        <div class="tag">
+          ORIGINAL PIXEL ADVENTURE<br /><strong>1 PLAYER / KEYBOARD</strong>
+        </div>
+      </section>
+      <section class="cabinet" aria-label="Lantern Mile game">
+        <div class="cabinet-top">
+          <span><i></i> NIGHT SHIFT</span
+          ><span id="status" aria-live="polite">READY WHEN YOU ARE</span>
+        </div>
+        <canvas
+          id="game"
+          width="960"
+          height="540"
+          tabindex="0"
+          aria-label="Keyboard platform game. Press Enter to start. Move with arrow keys or A and D, jump with Space, attack with X, pause with P or Escape."
+        ></canvas>
+        <div class="cabinet-bottom">
+          <span
+            >← → <b>MOVE</b> &nbsp; SPACE <b>JUMP</b> &nbsp; X
+            <b>ATTACK</b></span
+          ><span>P / ESC <b>PAUSE</b> &nbsp; R <b>RETRY</b></span>
+        </div>
+      </section>
+      <footer>
+        <span>EXPLORE THE BLOCK. FIND YOUR WAY.</span
+        ><span>No saves. No sound. Just the night.</span>
+      </footer>
+      <details>
+        <summary>Field guide & accessibility</summary>
+        <p>
+          Enter starts and continues. A/D or arrows move; W, Up or Space jumps.
+          Collect three vapes to unlock a fictional pulse attack with X or J.
+          Each extra vape adds 1 damage. Jump on enemies to defeat them, or
+          avoid them. Kebabs restore 30 HP up to 100. A cellphone reveals exit
+          direction for the current street. The final street has an optional
+          mini-boss; you can jump past it. P or Escape pauses; R restarts the
+          current street from its entry inventory. Replay begins a fresh run.
+          Focus the game to use controls. The game uses shapes and labels
+          alongside colors; it requires vision and keyboard timing.
+        </p>
+      </details>
+    </main>
+    <script type="module" src="/src/game.js"></script>
+  </body>
+</html>

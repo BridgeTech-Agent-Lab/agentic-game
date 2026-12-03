@@ -1,0 +1,157 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e9e8df;
+  background: #101b2b;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 80% 20%, #223044 0, transparent 60%);
+}
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 28px 40px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #394353;
+  padding-bottom: 24px;
+}
+.wordmark {
+  font-weight: 900;
+  color: #f8c879;
+  text-decoration: none;
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+.wordmark span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-left: 10px;
+  color: #edece5;
+}
+.edition,
+.eyebrow,
+.tag,
+footer,
+.cabinet-top,
+.cabinet-bottom {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.edition {
+  color: #9aa9ba;
+}
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 0 27px;
+}
+.eyebrow {
+  color: #80c6bd;
+  font-size: 10px;
+}
+h1 {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+.intro p:last-child {
+  font-size: 14px;
+  color: #a9b7c6;
+}
+.tag {
+  line-height: 2;
+  color: #a9b7c6;
+  text-align: right;
+}
+.tag strong {
+  color: #f7cb84;
+  font-size: 10px;
+}
+.cabinet {
+  border: 1px solid #455063;
+  background: #0b1523;
+  box-shadow: 0 25px 65px #0005;
+}
+.cabinet-top,
+.cabinet-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  color: #b5c4d1;
+}
+.cabinet-top {
+  border-bottom: 1px solid #394353;
+  font-size: 10px;
+}
+.cabinet-top i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #8fd9ba;
+  margin-right: 8px;
+}
+.cabinet-bottom {
+  letter-spacing: 0.5px;
+  font-size: 10px;
+}
+.cabinet-bottom b {
+  color: #8696a8;
+  font-weight: normal;
+  margin-left: 5px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  image-rendering: pixelated;
+  outline: none;
+}
+canvas:focus-visible {
+  outline: 2px solid #f8c879;
+  outline-offset: 3px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  color: #7d8da0;
+  font-size: 9px;
+  padding: 24px 0;
+}
+details {
+  color: #9eacbd;
+  font-size: 12px;
+  line-height: 1.8;
+}
+summary {
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 18px 12px;
+  }
+  .edition,
+  .tag {
+    display: none;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .cabinet-bottom {
+    font-size: 8px;
+    padding: 12px 6px;
+    letter-spacing: 0;
+  }
+  footer {
+    font-size: 8px;
+  }
+}
