@@ -19,6 +19,10 @@ let state = "title",
   last = 0,
   accumulator = 0;
 const keys = new Set();
+function clearInput() {
+  keys.clear();
+  jump = attack = false;
+}
 let jump = false,
   attack = false;
 const palettes = [
@@ -46,8 +50,7 @@ function load() {
   world = createLevel(index, entry);
   camera = 0;
   state = "playing";
-  keys.clear();
-  jump = attack = false;
+  clearInput();
   canvas.focus();
 }
 function action(code) {
@@ -58,14 +61,17 @@ function action(code) {
       entry = { hp: world.player.hp, vapes: world.player.vapes };
       index++;
       load();
-    } else if (state === "paused") state = "playing";
+    } else if (state === "paused") {
+      clearInput();
+      state = "playing";
+    }
   }
   if (
     (code === "KeyP" || code === "Escape") &&
     ["playing", "paused"].includes(state)
   ) {
     state = state === "playing" ? "paused" : "playing";
-    keys.clear();
+    clearInput();
   }
   if (code === "KeyR" && state !== "title" && state !== "victory") load();
 }
@@ -84,18 +90,20 @@ window.addEventListener("keydown", (e) => {
     e.preventDefault();
   if (!e.repeat) {
     action(e.code);
-    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) jump = true;
-    if (["KeyX", "KeyJ"].includes(e.code)) attack = true;
+    if (state === "playing") {
+      if (["Space", "ArrowUp", "KeyW"].includes(e.code)) jump = true;
+      if (["KeyX", "KeyJ"].includes(e.code)) attack = true;
+    }
   }
-  keys.add(e.code);
+  if (state === "playing") keys.add(e.code);
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", () => {
-  keys.clear();
+  clearInput();
   if (state === "playing") state = "paused";
 });
 canvas.addEventListener("blur", () => {
-  keys.clear();
+  clearInput();
   if (state === "playing") state = "paused";
 });
 canvas.addEventListener("pointerdown", () => canvas.focus());
