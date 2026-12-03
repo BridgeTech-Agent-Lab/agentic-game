@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("title, input, pause, retry, and canvas render without errors", async ({
   page,
-}) => {
+}, testInfo) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://localhost:4173");
@@ -21,7 +21,7 @@ test("title, input, pause, retry, and canvas render without errors", async ({
   await page.keyboard.press("KeyR");
   await expect(page.locator("#status")).toHaveText("01 / AMBER ARCADE");
   await page.screenshot({
-    path: "/workspace/lantern-gameplay.png",
+    path: testInfo.outputPath("gameplay.png"),
     fullPage: true,
   });
   expect(errors).toEqual([]);

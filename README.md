@@ -47,7 +47,8 @@ npm run check                  # JavaScript syntax checks
 npm run build                  # production build
 npx playwright install chromium
 npx playwright install-deps chromium  # Linux only, if browser libraries are missing
-npm run test:browser            # browser input/render smoke and full simulated route
+npm run test:browser            # development browser smoke and simulated route
+npm run test:production         # built artifact, pause regression, focus and layout checks
 ```
 
 Tests cover healing/cap, guidance, unlock/scaling, level parameters, reachable platform heights, landing, jumping, stomps, contact grace period, pulse range/cooldown, retry inventory isolation, death and exit outcomes. Chromium tests exercise actual keyboard start/move/jump/pause/resume/retry and assert no uncaught page errors; a separate browser-executed deterministic simulation crosses all three authored streets carrying inventory. That simulation tests the production physics, not a human playthrough or every UI transition.
@@ -63,3 +64,7 @@ Tests cover healing/cap, guidance, unlock/scaling, level parameters, reachable p
 ## Accessibility and limitations
 
 Designed for desktop keyboard play at a 16:9 game aspect ratio. Text instructions, visible focus, persistent HP numbers, shape-distinct pickups, and a live state label supplement color cues. Canvas gameplay requires vision, motor timing and a keyboard; it is not screen-reader playable. No touch/gamepad controls, remapping, save persistence, localization, or reduced-motion toggle. Only Chromium is automatically tested here; Firefox and Safari remain manual verification targets. Browser tests do not constitute exhaustive balance or accessibility testing. All three streets can be completed without defeating the optional boss. Collectibles depict fictional objects; there are no real brands, commerce, or external product links.
+
+## Release operations
+
+See [RELEASE.md](RELEASE.md) for reproducible artifact creation, host requirements, release approval gates and rollback. No production host or deployment is configured.
