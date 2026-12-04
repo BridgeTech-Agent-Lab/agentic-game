@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 async function openWithClock(page) {
   const start = new Date("2026-12-03T00:00:00Z");
   await page.clock.install({ time: start });
-  await page.goto("/");
+  await page.goto("./");
   await page.clock.pauseAt(new Date(start.getTime() + 2000));
   await expect(page.locator("#status")).toHaveText("TITLE");
   await page.locator("canvas").focus();
