@@ -18,6 +18,8 @@ npm run build
 npm run preview
 ```
 
+Open http://localhost:4173/agentic-game/ after starting preview. Production builds and previews use the GitHub Pages project prefix `/agentic-game/`; development continues to use `/`.
+
 `dist/` is a static site. Serve it over HTTP; opening index.html directly with file:// is unsupported. No hosting or deployment has been configured.
 
 ## Controls and rules
@@ -48,7 +50,7 @@ npm run build                  # production build
 npx playwright install chromium
 npx playwright install-deps chromium  # Linux only, if browser libraries are missing
 npm run test:browser            # development browser smoke and simulated route
-npm run test:production         # built artifact, pause regression, focus and layout checks
+npm run test:production         # built artifact at /agentic-game/, pause, focus and layout checks
 ```
 
 Tests cover healing/cap, guidance, unlock/scaling, level parameters, reachable platform heights, landing, jumping, stomps, contact grace period, pulse range/cooldown, retry inventory isolation, death and exit outcomes. Chromium tests exercise actual keyboard start/move/jump/pause/resume/retry and assert no uncaught page errors; a separate browser-executed deterministic simulation crosses all three authored streets carrying inventory. That simulation tests the production physics, not a human playthrough or every UI transition.

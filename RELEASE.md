@@ -18,7 +18,7 @@ npm run test:production
 npm run build
 ```
 
-The production test builds and serves `dist` locally on strict loopback port 4175; the other browser suite tests the source model/development server. Screenshots use Playwright's own output directories. Record all command results and the source commit. Stop on unexpected failures or audit findings; review findings for applicability before approving a release.
+The production test builds and serves `dist` locally at `http://127.0.0.1:4175/agentic-game/` on strict loopback port 4175; the other browser suite tests the source model/development server. Screenshots use Playwright's own output directories. Record all command results and the source commit. Stop on unexpected failures or audit findings; review findings for applicability before approving a release.
 
 Build twice using that pinned toolchain and compare SHA-256 values of every file in `dist`. Preserve a release directory named for the commit containing the **complete** `dist`, a sorted SHA-256 manifest, and an external build record (commit, Node/npm versions, verification output). Do not place the manifest inside `dist` before hashing it. Example on Linux, with the working directory at the repository root:
 
@@ -30,16 +30,16 @@ For independent reproducibility, repeat `npm ci` and build in a second fresh che
 
 ## Host contract and approval gates
 
-- Current bundle assumes hosting at the origin root (`/`); `/assets/...` URLs are absolute. For subpath hosting, explicitly configure Vite `base`, rebuild and test the exact prefix before approval. Do not publish the present artifact at an untested subpath.
+- The production bundle targets the GitHub Pages project path `/agentic-game/`. `vite.config.js` sets this base for builds and previews; development stays at `/`. Publish the contents of `dist` at that prefix, with entry `/agentic-game/` and hashed assets under `/agentic-game/assets/`. For another host path, update the configured base, rebuild and test that exact prefix before approval. This configuration does not publish the site or configure GitHub Pages.
 - Serve over HTTPS. `index.html` must have HTML MIME type, JS `text/javascript` or `application/javascript`, and CSS `text/css`. Missing assets must return 404 rather than the HTML entry page.
-- Serve HTML with `Cache-Control: no-cache` (revalidation); hashed files under `/assets/` may use `public, max-age=31536000, immutable`. Publish HTML and matching assets atomically, retaining older hashed assets for existing tabs when possible.
+- Serve HTML with `Cache-Control: no-cache` (revalidation); hashed files under `/agentic-game/assets/` may use `public, max-age=31536000, immutable`. Publish HTML and matching assets atomically, retaining older hashed assets for existing tabs when possible.
 - Configure and verify `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, an appropriate HSTS policy for the actual domain, and a framing policy. Suggested CSP for this self-contained game: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`. Test actual response headers and behavior on an approved staging target; header policy depends on the host and is not supplied by Vite preview.
 - Publish only static `dist` files. Exclude source, `.git`, node_modules, test output and private build records. No backend, secrets, runtime npm installation, AWS, database, migrations or paid service is needed.
 - Release approval requires repository tests green, review of this candidate's defects/accepted limitations, a verified host-contract staging smoke, and named release and rollback owners. No generic readiness report substitutes for that approval.
 
 ## Smoke after staging and after an authorized publication
 
-Verify real HTTP status, content types, cache and security headers for `/`, the linked JS and CSS, and a nonexistent asset. Check browser console and network for errors or unexpected outbound requests. Exercise title/start, movement/jump, pause/resume and focus loss, healing and guidance, pulse unlock/scaling, death/retry, all street exits, final victory/replay. Check desktop sizes and keyboard focus; test supported browsers on the actual target. Compare served asset hashes with the approved artifact. Record timestamp, URL and results without adding analytics or accounts.
+Verify real HTTP status, content types, cache and security headers for `/agentic-game/`, the linked JS and CSS, and a nonexistent asset. Check browser console and network for errors or unexpected outbound requests. Exercise title/start, movement/jump, pause/resume and focus loss, healing and guidance, pulse unlock/scaling, death/retry, all street exits, final victory/replay. Check desktop sizes and keyboard focus; test supported browsers on the actual target. Compare served asset hashes with the approved artifact. Record timestamp, URL and results without adding analytics or accounts.
 
 ## Rollback
 

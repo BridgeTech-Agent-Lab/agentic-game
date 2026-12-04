@@ -35,11 +35,14 @@ test("built assets load, keyboard works, pause discards input, focus loss pauses
     if (new URL(r.url()).origin !== "http://127.0.0.1:4175")
       external.push(r.url());
   });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("#status")).toHaveText("TITLE");
   expect(
     await page.locator('script[type="module"]').getAttribute("src"),
-  ).toMatch(/^\/assets\/.+\.js$/);
+  ).toMatch(/^\/agentic-game\/assets\/.+\.js$/);
+  expect(
+    await page.locator('link[rel="stylesheet"]').getAttribute("href"),
+  ).toMatch(/^\/agentic-game\/assets\/.+\.css$/);
   await page.keyboard.press("Enter");
   await expect(page.locator("#status")).toHaveText("01 / AMBER ARCADE");
   await page.waitForTimeout(400);
@@ -79,7 +82,7 @@ test("layout keeps page within viewport and keyboard focus can leave canvas", as
 }) => {
   for (const width of [1280, 1024, 768, 375]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("./");
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
